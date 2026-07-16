@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
@@ -6,37 +7,53 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>COUNTER_</Text>
+      <Text style={styles.appName}>Minimal Counter</Text>
 
-      <View style={styles.displayContainer}>
-        <Text style={styles.display}>{count}</Text>
+      <View style={styles.displayCard}>
+        <Text style={styles.displayNumber}>{count}</Text>
       </View>
-      
-      <View style={styles.row}>
+
+      <View style={styles.actionRow}>
         <TouchableOpacity 
-          activeOpacity={0.7} 
-          style={styles.button}
+          activeOpacity={0.6} 
+          style={[styles.circleButton, styles.minusButton]}
           onPress={() => setCount(count - 1)}
         >
-          <Text style={styles.buttonLabel}>-</Text>
+          <Text style={styles.minusButtonText}>−</Text>
         </TouchableOpacity>
 
         <TouchableOpacity 
-          activeOpacity={0.7}
-          style={styles.button}
+          activeOpacity={0.6} 
+          style={[styles.circleButton, styles.plusButton]}
           onPress={() => setCount(count + 1)}
         >
-          <Text style={styles.buttonLabel}>+</Text>
+          <Text style={styles.plusButtonText}>+</Text>
         </TouchableOpacity>
       </View>
 
       <TouchableOpacity 
-        activeOpacity={0.7}
-        style={styles.resetButton} 
+        activeOpacity={0.6} 
+        style={styles.textButton}
         onPress={() => setCount(0)}
       >
-        <Text style={styles.resetButtonLabel}>Reset</Text>
+        <Text style={styles.textButtonLabel}>Reset to zero</Text>
       </TouchableOpacity>
+
+      <View style={styles.bottomNavContainer}>
+        <Link href="/arith" asChild>
+          <TouchableOpacity activeOpacity={0.7} style={styles.navLinkCard}>
+            <Text style={styles.navLinkTitle}>Open Math Lab</Text>
+            <Text style={styles.navLinkIcon}>➔</Text>
+          </TouchableOpacity>
+        </Link>
+
+        <Link href="/form" asChild>
+          <TouchableOpacity activeOpacity={0.7} style={styles.navLinkCard}>
+            <Text style={styles.navLinkTitle}>Open Member Form</Text>
+            <Text style={styles.navLinkIcon}>➔</Text>
+          </TouchableOpacity>
+        </Link>
+      </View>
     </View>
   );
 }
@@ -44,74 +61,109 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: "#F9FAFB",
     alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#0d0e12", 
-    padding: 24,
+    justifyContent: "space-between",
+    paddingHorizontal: 28,
+    paddingTop: 100,
+    paddingBottom: 40,
   },
-  title: {
-    color: "#6b7280",
-    fontSize: 14,
-    fontWeight: "700",
-    letterSpacing: 4,
-    marginBottom: 40,
+  appName: {
+    color: "#1F2937",
+    fontSize: 20,
+    fontWeight: "600",
+    letterSpacing: -0.5,
   },
-  displayContainer: {
-    backgroundColor: "#161820",
-    width: "80%",
-    aspectRatio: 1, 
-    borderRadius: 32,
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 1,
-    borderColor: "#222533",
-    marginBottom: 40,
-    // ใส่เงาเรืองแสงเบาๆ
-    shadowColor: "#00ffaa",
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.15,
-    shadowRadius: 24,
-    elevation: 5,
-  },
-  display: {
-    color: "#00ffaa", 
-    fontSize: 72, 
-    fontWeight: "800",
-    fontVariant: ["tabular-nums"], 
-  }, 
-  row: {
-    flexDirection: "row", 
-    justifyContent: "center",
-    gap: 16, 
+  displayCard: {
+    backgroundColor: "#FFFFFF",
     width: "100%",
-    marginBottom: 24,
-  },
-  button: {
-    backgroundColor: "#ffffff", 
-    flex: 1, 
-    maxWidth: 140,
-    height: 64,
-    borderRadius: 20, 
+    aspectRatio: 1.2,
+    borderRadius: 28,
     alignItems: "center",
     justifyContent: "center",
+    shadowColor: "#000000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.04,
+    shadowRadius: 12,
+    elevation: 2,
   },
-  buttonLabel: {
-    color: "#0d0e12",
+  displayNumber: {
+    color: "#111827",
+    fontSize: 96,
+    fontWeight: "700",
+  },
+  actionRow: {
+    flexDirection: "row",
+    gap: 24,
+    justifyContent: "center",
+    width: "100%",
+  },
+  circleButton: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: "#000000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  minusButton: {
+    backgroundColor: "#F3F4F6",
+  },
+  plusButton: {
+    backgroundColor: "#4F46E5",
+  },
+  minusButtonText: {
+    color: "#1F2937",
+    fontSize: 32,
     fontWeight: "600",
-    fontSize: 28,
   },
-  resetButton: {
-    borderWidth: 1.5,
-    borderColor: "#ff4757", 
-    paddingVertical: 14,
-    paddingHorizontal: 32,
-    borderRadius: 16,
-    marginTop: 8,
-  },
-  resetButtonLabel: {
-    color: "#ff4757",
+  plusButtonText: {
+    color: "#FFFFFF",
+    fontSize: 32,
     fontWeight: "600",
+  },
+  textButton: {
+    paddingVertical: 12,
+  },
+  textButtonLabel: {
+    color: "#9CA3AF",
+    fontSize: 15,
+    fontWeight: "500",
+    textDecorationLine: "underline",
+  },
+  bottomNavContainer: {
+    width: "100%",
+    gap: 12,
+    marginTop: 10,
+  },
+  navLinkCard: {
+    flexDirection: "row",
+    backgroundColor: "#FFFFFF",
+    paddingVertical: 20,
+    paddingHorizontal: 24,
+    borderRadius: 20,
+    alignItems: "center",
+    justifyContent: "space-between",
+    shadowColor: "#000000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.03,
+    shadowRadius: 6,
+    elevation: 2,
+    borderWidth: 1,
+    borderColor: "#F3F4F6",
+  },
+  navLinkTitle: {
+    color: "#1F2937",
     fontSize: 16,
-    letterSpacing: 1,
+    fontWeight: "600",
+  },
+  navLinkIcon: {
+    color: "#4F46E5",
+    fontSize: 16,
+    fontWeight: "bold",
   },
 });
