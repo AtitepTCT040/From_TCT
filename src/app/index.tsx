@@ -3,29 +3,39 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function Index() {
   const [count, setCount] = useState(0);
+
   return (
     <View style={styles.container}>
-      <Text style={styles.display}>Count: {count}</Text>
+      <Text style={styles.title}>COUNTER_</Text>
+
+      <View style={styles.displayContainer}>
+        <Text style={styles.display}>{count}</Text>
+      </View>
       
-      <TouchableOpacity 
-        style={styles.button}
-        onPress={() => setCount(count + 1)}
-      >
-        <Text style={styles.button_label}> + </Text>
-      </TouchableOpacity>
+      <View style={styles.row}>
+        <TouchableOpacity 
+          activeOpacity={0.7} 
+          style={styles.button}
+          onPress={() => setCount(count - 1)}
+        >
+          <Text style={styles.buttonLabel}>-</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity 
+          activeOpacity={0.7}
+          style={styles.button}
+          onPress={() => setCount(count + 1)}
+        >
+          <Text style={styles.buttonLabel}>+</Text>
+        </TouchableOpacity>
+      </View>
 
       <TouchableOpacity 
-        style={styles.button}
-        onPress={() => setCount(count - 1)}
-      >
-        <Text style={styles.button_label}> - </Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity 
-        style={[styles.button, styles.resetButton]} 
+        activeOpacity={0.7}
+        style={styles.resetButton} 
         onPress={() => setCount(0)}
       >
-        <Text style={styles.button_label}>Reset</Text>
+        <Text style={styles.resetButtonLabel}>Reset</Text>
       </TouchableOpacity>
     </View>
   );
@@ -36,34 +46,72 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: 20,
-    backgroundColor: "#d0d0d0", 
-    padding: 10,
+    backgroundColor: "#0d0e12", 
+    padding: 24,
+  },
+  title: {
+    color: "#6b7280",
+    fontSize: 14,
+    fontWeight: "700",
+    letterSpacing: 4,
+    marginBottom: 40,
+  },
+  displayContainer: {
+    backgroundColor: "#161820",
+    width: "80%",
+    aspectRatio: 1, 
+    borderRadius: 32,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "#222533",
+    marginBottom: 40,
+    // ใส่เงาเรืองแสงเบาๆ
+    shadowColor: "#00ffaa",
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.15,
+    shadowRadius: 24,
+    elevation: 5,
   },
   display: {
-    backgroundColor: "#03c672",
-    color: "white",
-    fontSize: 32,
-    padding: 20,
-    marginBottom: 20, 
-    minWidth: 160, 
-    textAlign: "center",
+    color: "#00ffaa", 
+    fontSize: 72, 
+    fontWeight: "800",
+    fontVariant: ["tabular-nums"], 
   }, 
+  row: {
+    flexDirection: "row", 
+    justifyContent: "center",
+    gap: 16, 
+    width: "100%",
+    marginBottom: 24,
+  },
   button: {
-    backgroundColor: '#007AFF',
-    padding: 12,
-    borderRadius: 8,
-    margin: 10,
-    width: 120, 
+    backgroundColor: "#ffffff", 
+    flex: 1, 
+    maxWidth: 140,
+    height: 64,
+    borderRadius: 20, 
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  buttonLabel: {
+    color: "#0d0e12",
+    fontWeight: "600",
+    fontSize: 28,
   },
   resetButton: {
-    backgroundColor: '#FF3B30', 
-    marginTop: 20, 
+    borderWidth: 1.5,
+    borderColor: "#ff4757", 
+    paddingVertical: 14,
+    paddingHorizontal: 32,
+    borderRadius: 16,
+    marginTop: 8,
   },
-  button_label: {
-    color: 'white',
-    fontWeight: 'bold',
-    fontSize: 24, 
-    textAlign: 'center',
+  resetButtonLabel: {
+    color: "#ff4757",
+    fontWeight: "600",
+    fontSize: 16,
+    letterSpacing: 1,
   },
 });
