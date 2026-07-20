@@ -1,4 +1,3 @@
-import { Link } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
@@ -7,12 +6,24 @@ export default function Arith() {
   const [y, setY] = useState("");
   const [result, setResult] = useState("0");
 
+  const calculate = (op: string) => {
+    const numX = Number(x);
+    const numY = Number(y);
+    if (op === "+") setResult(String(numX + numY));
+    if (op === "-") setResult(String(numX - numY));
+    if (op === "*") setResult(String(numX * numY));
+    if (op === "/") setResult(numY !== 0 ? String(numX / numY) : "Error");
+  };
+
   return (
     <View style={styles.container}>
-      <Text style={styles.appName}>Math Lab</Text>
+      <View style={styles.header}>
+        <Text style={styles.appName}>Math Lab</Text>
+        <Text style={styles.appSub}>Core Arithmetic Engine</Text>
+      </View>
 
-      <View style={styles.displayCard}>
-        <Text style={styles.displayLabel}>RESULT</Text>
+      <View style={styles.bentoDisplay}>
+        <Text style={styles.displayLabel}>COMPUTED RESULT</Text>
         <Text style={styles.displayNumber}>{result}</Text>
       </View>
 
@@ -22,57 +33,57 @@ export default function Arith() {
           keyboardType="number-pad"
           value={x}
           onChangeText={(text) => setX(text)}
-          placeholder="Enter first number (X)" 
-          placeholderTextColor="#9CA3AF"
+          placeholder="Value for X" 
+          placeholderTextColor="#94A3B8"
         />
         <TextInput 
           style={styles.input}
           keyboardType="number-pad"
           value={y}
           onChangeText={(text) => setY(text)}
-          placeholder="Enter second number (Y)" 
-          placeholderTextColor="#9CA3AF"
+          placeholder="Value for Y" 
+          placeholderTextColor="#94A3B8"
         />
       </View>
 
-      <View style={styles.actionRow}>
-        <TouchableOpacity 
-          activeOpacity={0.6}
-          style={[styles.calcButton, styles.addButton]}
-          onPress={() => setResult(String(Number(x) + Number(y)))}
-        >
-          <Text style={styles.addButtonText}>ADD</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity 
-          activeOpacity={0.6}
-          style={[styles.calcButton, styles.subButton]}
-          onPress={() => setResult(String(Number(x) - Number(y)))}
-        >
-          <Text style={styles.subButtonText}>SUB</Text>
-        </TouchableOpacity>
+      <View style={styles.gridStack}>
+        <View style={styles.gridRow}>
+          <View style={styles.flexItem}>
+            <TouchableOpacity activeOpacity={0.7} style={styles.calcButton} onPress={() => calculate("+")}>
+              <Text style={styles.calcText}>ADD</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.flexItem}>
+            <TouchableOpacity activeOpacity={0.7} style={styles.calcButton} onPress={() => calculate("-")}>
+              <Text style={styles.calcText}>SUB</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+        <View style={styles.gridRow}>
+          <View style={styles.flexItem}>
+            <TouchableOpacity activeOpacity={0.7} style={styles.calcButton} onPress={() => calculate("*")}>
+              <Text style={styles.calcText}>MUL</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.flexItem}>
+            <TouchableOpacity activeOpacity={0.7} style={styles.calcButton} onPress={() => calculate("/")}>
+              <Text style={styles.calcText}>DIV</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
       </View>
 
       <TouchableOpacity 
         activeOpacity={0.6} 
-        style={styles.textButton}
+        style={styles.clearButton}
         onPress={() => {
           setResult("0");
           setX("");
           setY("");
         }}
       >
-        <Text style={styles.textButtonLabel}>Clear fields</Text>
+        <Text style={styles.clearButtonLabel}>Clear Matrix & Reset</Text>
       </TouchableOpacity>
-
-      {/* เปลี่ยนจากกล่องใหญ่หนา ๆ เป็นปุ่มลอยมินิมอลซ้ายบน */}
-      <View style={styles.floatingNav}>
-        <Link href="/" asChild>
-          <TouchableOpacity activeOpacity={0.7} style={styles.iconNavButton}>
-            <Text style={styles.iconNavText}>➔</Text>
-          </TouchableOpacity>
-        </Link>
-      </View>
     </View>
   );
 }
@@ -80,43 +91,54 @@ export default function Arith() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F9FAFB",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 28,
-    paddingTop: 100,
-    paddingBottom: 60,
-  },
-  appName: {
-    color: "#1F2937",
-    fontSize: 20,
-    fontWeight: "600",
-    letterSpacing: -0.5,
-  },
-  displayCard: {
-    backgroundColor: "#FFFFFF",
-    width: "100%",
-    paddingVertical: 28,
-    borderRadius: 28,
-    alignItems: "center",
+    backgroundColor: "#F8FAFC",
+    paddingHorizontal: 24,
     justifyContent: "center",
-    shadowColor: "#000000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.04,
-    shadowRadius: 12,
-    elevation: 2,
+    gap: 20,
   },
-  displayLabel: {
-    color: "#9CA3AF",
-    fontSize: 12,
-    fontWeight: "600",
-    letterSpacing: 1,
+  header: {
+    alignItems: "center",
     marginBottom: 4,
   },
-  displayNumber: {
-    color: "#111827",
-    fontSize: 56,
+  appName: {
+    color: "#0F172A",
+    fontSize: 24,
+    fontWeight: "800",
+    letterSpacing: -0.8,
+  },
+  appSub: {
+    color: "#64748B",
+    fontSize: 14,
+    fontWeight: "500",
+    marginTop: 4,
+  },
+  bentoDisplay: {
+    backgroundColor: "#FFFFFF",
+    width: "100%",
+    paddingVertical: 24,
+    borderRadius: 32,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "#F1F5F9",
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: 16 },
+    shadowOpacity: 0.04,
+    shadowRadius: 24,
+    elevation: 4,
+  },
+  displayLabel: {
+    color: "#94A3B8",
+    fontSize: 11,
     fontWeight: "700",
+    letterSpacing: 1.5,
+    marginBottom: 6,
+  },
+  displayNumber: {
+    color: "#4F46E5",
+    fontSize: 56,
+    fontWeight: "800",
+    letterSpacing: -1,
   },
   inputStack: {
     width: "100%",
@@ -124,86 +146,55 @@ const styles = StyleSheet.create({
   },
   input: {
     backgroundColor: "#FFFFFF",
-    borderRadius: 16,
+    borderRadius: 20,
     height: 56,
     paddingHorizontal: 20,
-    color: "#111827",
+    color: "#0F172A",
     fontSize: 16,
-    fontWeight: "500",
-    shadowColor: "#000000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.02,
-    shadowRadius: 6,
-    elevation: 1,
+    fontWeight: "600",
     borderWidth: 1,
-    borderColor: "#E5E7EB",
+    borderColor: "#E2E8F0",
   },
-  actionRow: {
-    flexDirection: "row",
-    gap: 16,
+  gridStack: {
     width: "100%",
+    gap: 12,
+  },
+  gridRow: {
+    flexDirection: "row",
+  },
+  flexItem: {
+    flex: 1,
+    paddingHorizontal: 6,
   },
   calcButton: {
-    flex: 1,
     height: 56,
-    borderRadius: 16,
+    backgroundColor: "#FFFFFF",
+    borderRadius: 20,
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: "#000000",
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+    shadowColor: "#0F172A",
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.04,
+    shadowOpacity: 0.03,
     shadowRadius: 8,
     elevation: 2,
   },
-  addButton: {
-    backgroundColor: "#4F46E5",
-  },
-  subButton: {
-    backgroundColor: "#F3F4F6",
-  },
-  addButtonText: {
-    color: "#FFFFFF",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  subButtonText: {
-    color: "#1F2937",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  textButton: {
-    paddingVertical: 8,
-  },
-  textButtonLabel: {
-    color: "#9CA3AF",
+  calcText: {
+    color: "#334155",
     fontSize: 15,
-    fontWeight: "500",
+    fontWeight: "700",
+    letterSpacing: 0.5,
+  },
+  clearButton: {
+    alignSelf: "center",
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+  },
+  clearButtonLabel: {
+    color: "#EF4444",
+    fontSize: 15,
+    fontWeight: "600",
     textDecorationLine: "underline",
-  },
-  floatingNav: {
-    position: "absolute",
-    top: 50,
-    left: 24,
-  },
-  iconNavButton: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: "#FFFFFF",
-    alignItems: "center",
-    justifyContent: "center",
-    shadowColor: "#000000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 6,
-    elevation: 2,
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-    transform: [{ rotate: "180deg" }], // หมุนลูกศรให้ชี้กลับไปทางซ้ายสำหรับหน้าย้อนกลับ
-  },
-  iconNavText: {
-    color: "#1F2937",
-    fontSize: 18,
-    fontWeight: "bold",
   },
 });

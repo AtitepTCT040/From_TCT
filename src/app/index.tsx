@@ -1,4 +1,3 @@
-import { Link } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
@@ -7,53 +6,44 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.appName}>Minimal Counter</Text>
+      <View style={styles.header}>
+        <Text style={styles.appName}>Counter Panel</Text>
+        <Text style={styles.appSub}>Fluid Dynamic Tracker</Text>
+      </View>
 
-      <View style={styles.displayCard}>
+      <View style={styles.bentoDisplay}>
         <Text style={styles.displayNumber}>{count}</Text>
       </View>
 
-      <View style={styles.actionRow}>
-        <TouchableOpacity 
-          activeOpacity={0.6} 
-          style={[styles.circleButton, styles.minusButton]}
-          onPress={() => setCount(count - 1)}
-        >
-          <Text style={styles.minusButtonText}>−</Text>
-        </TouchableOpacity>
+      <View style={styles.controlGrid}>
+        <View style={styles.flexItem}>
+          <TouchableOpacity 
+            activeOpacity={0.7} 
+            style={[styles.actionButton, styles.minusButton]}
+            onPress={() => setCount(count - 1)}
+          >
+            <Text style={styles.minusText}>−</Text>
+          </TouchableOpacity>
+        </View>
 
-        <TouchableOpacity 
-          activeOpacity={0.6} 
-          style={[styles.circleButton, styles.plusButton]}
-          onPress={() => setCount(count + 1)}
-        >
-          <Text style={styles.plusButtonText}>+</Text>
-        </TouchableOpacity>
+        <View style={styles.flexItem}>
+          <TouchableOpacity 
+            activeOpacity={0.7} 
+            style={[styles.actionButton, styles.plusButton]}
+            onPress={() => setCount(count + 1)}
+          >
+            <Text style={styles.plusText}>+</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       <TouchableOpacity 
         activeOpacity={0.6} 
-        style={styles.textButton}
+        style={styles.resetButton}
         onPress={() => setCount(0)}
       >
-        <Text style={styles.textButtonLabel}>Reset to zero</Text>
+        <Text style={styles.resetButtonLabel}>Reset to baseline</Text>
       </TouchableOpacity>
-
-      <View style={styles.bottomNavContainer}>
-        <Link href="/arith" asChild>
-          <TouchableOpacity activeOpacity={0.7} style={styles.navLinkCard}>
-            <Text style={styles.navLinkTitle}>Open Math Lab</Text>
-            <Text style={styles.navLinkIcon}>➔</Text>
-          </TouchableOpacity>
-        </Link>
-
-        <Link href="/form" asChild>
-          <TouchableOpacity activeOpacity={0.7} style={styles.navLinkCard}>
-            <Text style={styles.navLinkTitle}>Open Member Form</Text>
-            <Text style={styles.navLinkIcon}>➔</Text>
-          </TouchableOpacity>
-        </Link>
-      </View>
     </View>
   );
 }
@@ -61,109 +51,94 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F9FAFB",
+    backgroundColor: "#F8FAFC",
+    paddingHorizontal: 24,
+    justifyContent: "center",
+    gap: 24,
+  },
+  header: {
     alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 28,
-    paddingTop: 100,
-    paddingBottom: 40,
+    marginBottom: 8,
   },
   appName: {
-    color: "#1F2937",
-    fontSize: 20,
-    fontWeight: "600",
-    letterSpacing: -0.5,
+    color: "#0F172A",
+    fontSize: 24,
+    fontWeight: "800",
+    letterSpacing: -0.8,
   },
-  displayCard: {
+  appSub: {
+    color: "#64748B",
+    fontSize: 14,
+    fontWeight: "500",
+    marginTop: 4,
+  },
+  bentoDisplay: {
     backgroundColor: "#FFFFFF",
     width: "100%",
-    aspectRatio: 1.2,
-    borderRadius: 28,
+    aspectRatio: 1.25,
+    borderRadius: 32,
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: "#000000",
-    shadowOffset: { width: 0, height: 4 },
+    borderWidth: 1,
+    borderColor: "#F1F5F9",
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: 16 },
     shadowOpacity: 0.04,
-    shadowRadius: 12,
-    elevation: 2,
+    shadowRadius: 24,
+    elevation: 4,
   },
   displayNumber: {
-    color: "#111827",
-    fontSize: 96,
-    fontWeight: "700",
+    color: "#0F172A",
+    fontSize: 104,
+    fontWeight: "800",
+    letterSpacing: -2,
   },
-  actionRow: {
+  controlGrid: {
     flexDirection: "row",
-    gap: 24,
-    justifyContent: "center",
     width: "100%",
   },
-  circleButton: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
+  flexItem: {
+    flex: 1,
+    paddingHorizontal: 8,
+  },
+  actionButton: {
+    height: 72,
+    borderRadius: 24,
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: "#000000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.05,
+    shadowRadius: 16,
     elevation: 3,
   },
   minusButton: {
-    backgroundColor: "#F3F4F6",
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
   },
   plusButton: {
     backgroundColor: "#4F46E5",
   },
-  minusButtonText: {
-    color: "#1F2937",
+  minusText: {
+    color: "#334155",
     fontSize: 32,
     fontWeight: "600",
   },
-  plusButtonText: {
+  plusText: {
     color: "#FFFFFF",
     fontSize: 32,
     fontWeight: "600",
   },
-  textButton: {
+  resetButton: {
+    alignSelf: "center",
     paddingVertical: 12,
-  },
-  textButtonLabel: {
-    color: "#9CA3AF",
-    fontSize: 15,
-    fontWeight: "500",
-    textDecorationLine: "underline",
-  },
-  bottomNavContainer: {
-    width: "100%",
-    gap: 12,
-    marginTop: 10,
-  },
-  navLinkCard: {
-    flexDirection: "row",
-    backgroundColor: "#FFFFFF",
-    paddingVertical: 20,
     paddingHorizontal: 24,
-    borderRadius: 20,
-    alignItems: "center",
-    justifyContent: "space-between",
-    shadowColor: "#000000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.03,
-    shadowRadius: 6,
-    elevation: 2,
-    borderWidth: 1,
-    borderColor: "#F3F4F6",
   },
-  navLinkTitle: {
-    color: "#1F2937",
-    fontSize: 16,
+  resetButtonLabel: {
+    color: "#94A3B8",
+    fontSize: 15,
     fontWeight: "600",
-  },
-  navLinkIcon: {
-    color: "#4F46E5",
-    fontSize: 16,
-    fontWeight: "bold",
+    textDecorationLine: "underline",
   },
 });
